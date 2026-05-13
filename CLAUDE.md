@@ -19,8 +19,9 @@ Environment variables for backend (all optional, with defaults):
 - `SERVER_PORT` (default: 8080), `GIN_MODE` (default: debug)
 - `JWT_SECRET` (default: cshub-secret-key-2024)
 - `FRONTEND_URL` (default: http://localhost:5173)
+- `UPLOAD_DIR` (default: ./uploads)
 
-Default admin account: admin / admin@cshub.com / admin123
+Default admin account: admin / admin@cshub.com (see `internal/service/user.go` for default password)
 
 ### Frontend (Vue 3 + Vite)
 ```bash

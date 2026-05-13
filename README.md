@@ -64,10 +64,10 @@ go run cmd/main.go
 
 服务将在 http://localhost:8080 启动
 
-默认管理员账号:
+默认管理员账号（首次启动自动创建，请及时修改密码）:
 - 用户名: admin
 - 邮箱: admin@cshub.com
-- 密码: admin123
+- 密码: 请查看 `internal/service/user.go` 中的 `InitAdmin` 调用
 
 ### 3. 前端启动
 
@@ -105,6 +105,11 @@ server {
         proxy_set_header Host $host;
         proxy_set_header X-Real-IP $remote_addr;
     }
+
+    # 上传文件
+    location /uploads {
+        proxy_pass http://127.0.0.1:8080;
+    }
 }
 ```
 
@@ -130,15 +135,14 @@ CSHub/
     ├── src/
     │   ├── api/              # API接口
     │   ├── components/       # 公共组件
+    │   ├── composables/      # 组合式函数
     │   ├── layouts/          # 布局
-    │   ├── router/          # 路由
+    │   ├── router/           # 路由
     │   ├── stores/           # 状态管理
+    │   ├── utils/            # 工具函数
     │   └── views/            # 页面视图
-    │       ├── admin/        # 管理后台
-    │       ├── article/      # 文章详情
-    │       ├── home/        # 首页/搜索
-    │       └── user/        # 用户相关
-    └── dist/                # 构建产物
+│
+└── uploads/                  # 上传文件目录（运行时生成）
 ```
 
 ---
@@ -173,6 +177,7 @@ CSHub/
 | DELETE | /api/articles/:id | 删除文章 |
 | POST | /api/comments | 发表评论 |
 | POST | /api/highlight-comments | 划线评论 |
+| POST | /api/upload/image | 上传图片 |
 
 ### 管理后台接口
 
@@ -200,10 +205,11 @@ CSHub/
 | DB_HOST | localhost | 数据库地址 |
 | DB_PORT | 3306 | 数据库端口 |
 | DB_USER | root | 数据库用户名 |
-| DB_PASSWORD | root | 数据库密码 |
+| DB_PASSWORD | root | 数据库密码（生产环境请务必修改） |
 | DB_NAME | cshub | 数据库名称 |
 | DB_CHARSET | utf8mb4 | 字符集 |
-| JWT_SECRET | cshub-secret-key-2024 | JWT密钥 |
+| JWT_SECRET | - | JWT密钥（生产环境请务必设置） |
+| UPLOAD_DIR | ./uploads | 上传文件目录 |
 
 ---
 
