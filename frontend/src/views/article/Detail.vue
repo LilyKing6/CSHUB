@@ -99,20 +99,6 @@ watch(
   }
 )
 
-watch([canCreateComments, highlightEnabled], async () => {
-  await nextTick()
-  setupTextSelection()
-})
-
-watch(guestCaptchaEnabled, async (enabled) => {
-  if (!enabled) {
-    clearGuestCaptcha()
-    return
-  }
-
-  await loadGuestCaptcha(true)
-})
-
 const loadPage = async () => {
   if (Object.keys(userStore.contentSettings || {}).length === 0) {
     await userStore.fetchContentSettings()
